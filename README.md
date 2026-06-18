@@ -4,7 +4,7 @@
 
 <br/><br/>
 
-<img src="assets/icons/alefba.svg" height="64" alt="Alefba icon"/>
+<img src="assets/icons/alefba.svg" height="200" alt="Alefba icon"/>
 
 # roshan-alefba-mcp
 
