@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: roshan-alefba-mcp
+  namespace: roshan-alefba
+  labels:
+    app.kubernetes.io/name: roshan-alefba-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: roshan-alefba-mcp
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

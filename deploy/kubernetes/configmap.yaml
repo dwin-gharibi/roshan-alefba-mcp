@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: roshan-alefba-mcp-config
+  namespace: roshan-alefba
+  labels:
+    app.kubernetes.io/name: roshan-alefba-mcp
+data:
+  ROSHAN_ALEFBA__DEFAULT_INSTANCE: "dc1"
+  ROSHAN_ALEFBA__LOG_LEVEL: "INFO"
+  ROSHAN_ALEFBA__INSTANCES__DC1__BASE_URL: "https://alefba-dc1.example.ir"
+  ROSHAN_ALEFBA__INSTANCES__DC2__BASE_URL: "https://alefba-dc2.example.ir"

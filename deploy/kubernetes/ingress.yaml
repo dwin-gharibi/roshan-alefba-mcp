@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: roshan-alefba-mcp
+  namespace: roshan-alefba
+  labels:
+    app.kubernetes.io/name: roshan-alefba-mcp
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: roshan-alefba-mcp.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: roshan-alefba-mcp
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - roshan-alefba-mcp.example.com
+      secretName: roshan-alefba-mcp-tls
