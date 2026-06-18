@@ -1,0 +1,24 @@
+<svg width="960" height="220" viewBox="0 0 960 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="roshan-alefba-mcp — Alefba OCR MCP server">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#354a9f"/>
+      <stop offset="1" stop-color="#22306a"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="220" rx="18" fill="url(#bg)"/>
+  <g transform="translate(56,54)" fill="#ffffff">
+    <!-- simple document + scan glyph -->
+    <rect x="0" y="0" width="80" height="104" rx="8" fill="#ffffff" opacity="0.95"/>
+    <rect x="14" y="18" width="52" height="8" rx="4" fill="#354a9f"/>
+    <rect x="14" y="36" width="52" height="6" rx="3" fill="#7d8ac4"/>
+    <rect x="14" y="50" width="40" height="6" rx="3" fill="#7d8ac4"/>
+    <rect x="14" y="64" width="52" height="6" rx="3" fill="#7d8ac4"/>
+    <rect x="14" y="78" width="32" height="6" rx="3" fill="#7d8ac4"/>
+    <rect x="-8" y="48" width="96" height="6" rx="3" fill="#36d39a"/>
+  </g>
+  <g fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="180" y="96" font-size="46" font-weight="700">roshan-alefba-mcp</text>
+    <text x="182" y="138" font-size="23" fill="#c7cfeb" font-weight="500">Alefba OCR — Persian / Arabic / English document understanding</text>
+    <text x="182" y="172" font-size="18" fill="#9aa6d6">Self-hostable Model Context Protocol server · many named instances</text>
+  </g>
+</svg>
