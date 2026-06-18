@@ -1,0 +1,29 @@
+roshan-alefba-mcp has been deployed.
+
+Release:   {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+Image:     {{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}
+Replicas:  {{ if .Values.autoscaling.enabled }}autoscaled {{ .Values.autoscaling.minReplicas }}-{{ .Values.autoscaling.maxReplicas }}{{ else }}{{ .Values.replicaCount }}{{ end }}
+
+Configured Alefba instances (default: {{ .Values.defaultInstance }}):
+{{- range .Values.instances }}
+  - {{ .name }} -> {{ .base_url }}
+{{- end }}
+
+{{- if .Values.existingSecret }}
+Tokens are read from existing Secret: {{ .Values.existingSecret }}
+{{- else }}
+Tokens are stored in Secret: {{ include "roshan-alefba-mcp.secretName" . }}
+{{- end }}
+
+Reach the service from inside the cluster:
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "roshan-alefba-mcp.fullname" . }} 8000:{{ .Values.service.port }}
+
+{{- if .Values.ingress.enabled }}
+
+Or via Ingress:  https://{{ .Values.ingress.host }}/
+{{- end }}
+
+Tools accept an optional `instance` argument to target a specific deployment;
+call `list_instances` to see configured names (tokens are never returned).

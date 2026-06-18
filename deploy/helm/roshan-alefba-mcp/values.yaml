@@ -1,0 +1,55 @@
+image:
+  repository: roshan-alefba-mcp
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+transport: streamable-http
+logLevel: INFO
+
+defaultInstance: dc1
+
+instances:
+  - name: dc1
+    base_url: https://alefba-dc1.example.ir
+    token: ""
+  - name: dc2
+    base_url: https://alefba-dc2.example.ir
+    token: ""
+
+existingSecret: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+  host: roshan-alefba-mcp.example.com
+  tls:
+    enabled: false
+    secretName: roshan-alefba-mcp-tls
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 75
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

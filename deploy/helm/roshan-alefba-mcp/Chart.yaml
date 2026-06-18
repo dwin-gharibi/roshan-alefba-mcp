@@ -1,0 +1,16 @@
+apiVersion: v2
+name: roshan-alefba-mcp
+description: Self-hostable MCP server for Roshan AI's Alefba (الفبا) OCR service.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - mcp
+  - ocr
+  - roshan
+  - alefba
+home: https://www.roshan-ai.ir
+sources:
+  - https://docs.roshan-ai.ir
+maintainers:
+  - name: Roshan Research
