@@ -1,0 +1,21 @@
+# docker-compose for roshan-alefba-mcp.
+#
+# Demonstrates running ONE server process that talks to TWO self-hosted Alefba
+# instances ("dc1" and "dc2"), selected per-call via the tools' `instance` arg.
+#
+# Scaling: this server is stateless, so you can run multiple replicas behind a
+# load balancer, e.g.  `docker compose up --scale roshan-alefba-mcp=3`.
+services:
+  roshan-alefba-mcp:
+    build: .
+    image: roshan-alefba-mcp:0.1.0
+    ports:
+      - "8000:8000"
+    environment:
+      ROSHAN_ALEFBA__INSTANCES__DC1__BASE_URL: "https://alefba-dc1.example.ir"
+      ROSHAN_ALEFBA__INSTANCES__DC1__TOKEN: "${ALEFBA_DC1_TOKEN:-}"
+      ROSHAN_ALEFBA__INSTANCES__DC2__BASE_URL: "https://alefba-dc2.example.ir"
+      ROSHAN_ALEFBA__INSTANCES__DC2__TOKEN: "${ALEFBA_DC2_TOKEN:-}"
+      ROSHAN_ALEFBA__DEFAULT_INSTANCE: "dc1"
+      ROSHAN_ALEFBA__LOG_LEVEL: "INFO"
+    restart: unless-stopped

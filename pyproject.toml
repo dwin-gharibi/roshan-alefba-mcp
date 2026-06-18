@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roshan-alefba-mcp"
+version = "0.2.0"
+description = "Self-hostable MCP server for Roshan AI's Alefba (الفبا) OCR service."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Dwin Gharibi" }]
+keywords = ["mcp", "ocr", "roshan", "alefba", "persian", "arabic"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "mcp>=1.2",
+    "httpx>=0.27",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "respx",
+    "ruff",
+]
+diagrams = [
+    "diagrams",
+    "cairosvg",
+]
+
+[project.scripts]
+roshan-alefba-mcp = "roshan_alefba_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://www.roshan-ai.ir"
+Documentation = "https://docs.roshan-ai.ir"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roshan_alefba_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

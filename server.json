@@ -1,0 +1,61 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server.json",
+  "name": "roshan-alefba-mcp",
+  "description": "Self-hostable MCP server for Roshan AI's Alefba (الفبا) OCR service. Reads documents and images (Persian, Arabic, English) from URLs or local uploads, polls async jobs, checks status, and exports searchable PDF/Word/Excel. Supports many named, self-hosted instances.",
+  "version": "0.1.0",
+  "runtime": "python",
+  "entrypoint": "python -m roshan_alefba_mcp",
+  "homepage": "https://www.roshan-ai.ir",
+  "documentation": "https://docs.roshan-ai.ir",
+  "transports": ["stdio", "sse", "streamable-http"],
+  "environment_variables": [
+    {
+      "name": "ROSHAN_ALEFBA_BASE_URL",
+      "description": "Shorthand: base URL of a single default Alefba instance (default https://alefba.roshan-ai.ir).",
+      "required": false
+    },
+    {
+      "name": "ROSHAN_ALEFBA_TOKEN",
+      "description": "Shorthand: API token for the default instance (sent as 'Authorization: Token <token>').",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ROSHAN_ALEFBA__INSTANCES__<NAME>__BASE_URL",
+      "description": "Base URL for a named instance <NAME> (e.g. ROSHAN_ALEFBA__INSTANCES__DC1__BASE_URL).",
+      "required": false
+    },
+    {
+      "name": "ROSHAN_ALEFBA__INSTANCES__<NAME>__TOKEN",
+      "description": "API token for a named instance <NAME>.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ROSHAN_ALEFBA__DEFAULT_INSTANCE",
+      "description": "Name of the instance used when a tool call omits 'instance' (default 'default').",
+      "required": false
+    },
+    {
+      "name": "ROSHAN_ALEFBA__LOG_LEVEL",
+      "description": "Log level (DEBUG, INFO, WARNING, ERROR). Default INFO.",
+      "required": false
+    }
+  ],
+  "tools": [
+    { "name": "alefba_read_document", "description": "Read (OCR) a document/image from a URL; sync (wait=true) or async (task_ids)." },
+    { "name": "alefba_read_document_upload", "description": "Upload a local file and read (OCR) it via multipart." },
+    { "name": "alefba_get_result", "description": "Fetch/poll an async read result by task_id." },
+    { "name": "alefba_read_pages", "description": "Read specific document pages given as URLs with @page=N." },
+    { "name": "alefba_document_status", "description": "Report per-document processing progress." },
+    { "name": "alefba_document_pages", "description": "List the page URLs of a document." },
+    { "name": "alefba_download_word", "description": "Download the analyzed document as Word (.docx)." },
+    { "name": "alefba_download_excel", "description": "Download the analyzed document as Excel (.xlsx); requires type=excel." },
+    { "name": "alefba_download_pdf", "description": "Download the analyzed document as a searchable PDF." },
+    { "name": "alefba_delete_document", "description": "Delete a document and its results." },
+    { "name": "alefba_read_document_callback", "description": "Process a document and receive the result via webhook callback." },
+    { "name": "healthcheck", "description": "Check that an Alefba instance is up and ready." },
+    { "name": "list_instances", "description": "List configured Alefba instances (names and base URLs only)." },
+    { "name": "roshan_alefba_docs", "description": "Return documentation about Alefba and these tools." }
+  ]
+}
